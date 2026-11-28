@@ -1,0 +1,30 @@
+# areca_binary - the study configuration. Anything you leave out falls back to the defaults in areca/utils.py.
+# Label convention: Clean = 1 or 2 = "Yes, machine suitable";  Hard = 0 = "No, sun drying".
+run_name: areca_binary
+seed: 42
+output_dir: outputs
+
+data:
+  manifest: data/manifest.csv
+  image_root: data/images          # before/N001.heic, after/N001.heic  (or give full names in the manifest)
+  strata_columns: [label, tree]    # split and folds are stratified by outcome x tree
+
+preprocess:
+  max_side: 1600                   # 3080x2050 photos are shrunk to this for segmentation
+  crop_size: 512                   # cached crops; models use 224 (and 512 in the resolution ablation)
+  white_balance: {method: none}    # no grey card, so none: colour is then only comparable within one lighting setup
+
+embeddings:
+  image_size: 224
+  device: auto
+
+evaluation:
+  folds: 5
+  repeats: 10
+  cost_fp: 2.0                     # Hard nut sent to the machine costs twice as much as a Clean nut sun-dried
+  cost_fn: 1.0
+  threshold_policy: min_cost       # learned on the winner's out-of-fold dev predictions, never on test
+
+cnn:
+  enabled: auto                    # runs only with a GPU / Apple MPS; set true to force, false to skip
+  epochs: 15

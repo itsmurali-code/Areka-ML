@@ -1,0 +1,23 @@
+# Core (needed)
+numpy
+pandas
+scipy
+scikit-learn
+opencv-python-headless
+scikit-image
+matplotlib
+pyyaml
+joblib
+pillow
+pillow-heif          # reads iPhone .heic photos
+# Models (a missing one is skipped with a note in REPORT.md, the rest still runs)
+lightgbm             # Mac: brew install libomp
+tabpfn
+shap
+torch
+torchvision
+timm
+transformers>=4.56   # DINOv3
+huggingface_hub
+# Tests
+pytest
