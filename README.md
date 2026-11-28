@@ -23,7 +23,6 @@
   <img src="https://img.shields.io/badge/SHAP-FF6F00?style=for-the-badge&logoColor=white" alt="SHAP"/>
   <img src="https://img.shields.io/badge/DINOv2-Meta_AI-0467DF?style=for-the-badge&logo=meta&logoColor=white" alt="DINOv2"/>
   <img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32"/>
-  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HuggingFace"/>
 </p>
 
 A computer vision + ML pipeline that classifies areca nuts (*Areca catechu*) from a **single before-photo** as either:
